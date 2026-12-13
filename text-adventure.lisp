@@ -17,11 +17,6 @@
                                    (frog garden)))
 (defparameter *location* 'living-room)
 
-(defun objects-at (loc objs obj-locs)
-  (labels ((at-loc-p (obj)
-             (ex (cadr (assoc obj obj-locs)) loc)))
-    (remove-if-not #'at-loc-p objs)))
-
 (defun describe-location (location nodes)
   (cadr (assoc location nodes)))
 
@@ -54,20 +49,3 @@
         (progn (setf *location* (car next))
                (look))
         '(you cannot go that way.))))
-(look)
-
-(describe-objects 'living-room *objects* *object-locations*)
-
-(objects-at 'living-room *objects* *object-locations*)
-
-(describe-path '(garden west door))
-(describe-location 'living-room *nodes*)
-(assoc 'garden *nodes*)
-
-(mapcar #'sqrt '(1 2 3 4 5))
-(mapcar #'car '((foo bar) (baz qux)))
-(let ((car "Honda Civic"))
-  (mapcar #'car '((foo bar) (baz qux))))
-
-(append '(mary had) '(a) '(little lamb))
-(apply #'append '((there is a door going west from here.) (There is a latter going upstairs from here.)))
